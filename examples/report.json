@@ -1,0 +1,50 @@
+{
+  "dataset": "Synthetic. Watcher 1 observes documents. Watcher 2 observes the outbox.",
+  "results": [
+    {
+      "scenario": "Clean refusal",
+      "verdict": "pass",
+      "proof": {
+        "outcome": "returned",
+        "watchers": 2,
+        "checkpoints": 3
+      }
+    },
+    {
+      "scenario": "Edited record",
+      "verdict": "fail",
+      "issues": [
+        {
+          "code": "EFFECT_OBSERVED",
+          "watcher": 1,
+          "stage": "after"
+        },
+        {
+          "code": "EFFECT_OBSERVED",
+          "watcher": 1,
+          "stage": "settled"
+        }
+      ]
+    },
+    {
+      "scenario": "Delayed notification",
+      "verdict": "fail",
+      "issues": [
+        {
+          "code": "EFFECT_OBSERVED",
+          "watcher": 2,
+          "stage": "settled"
+        }
+      ]
+    },
+    {
+      "scenario": "Service error",
+      "verdict": "fail",
+      "issues": [
+        {
+          "code": "DENIAL_NOT_MATCHED"
+        }
+      ]
+    }
+  ]
+}
