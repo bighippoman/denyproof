@@ -27,10 +27,10 @@ See the [generated report](https://github.com/bighippoman/denyproof/blob/v0.1.0/
 
 ## Use it in another project
 
-Install the tested [GitHub release](https://github.com/bighippoman/denyproof/releases/tag/v0.1.0) as a development dependency. The versioned tarball includes the ESM runtime and TypeScript declarations.
+Install [DenyProof on npm](https://www.npmjs.com/package/denyproof) as a development dependency.
 
 ```sh
-npm install --save-dev https://github.com/bighippoman/denyproof/releases/download/v0.1.0/denyproof-0.1.0.tgz
+npm install --save-dev denyproof@0.1.0
 ```
 
 In a Vitest test, use a fresh fixture per case. This example is self-contained.
